@@ -15,7 +15,6 @@ const TICKET_PRICE = 5000;
 const MAX_TICKETS_PER_USER = 30;
 // Thuế
 const TAX_RATE = 0.2;
-const bankId = "1016709206780411924";
 const win_price = 2;
 
 module.exports = {
@@ -326,13 +325,11 @@ module.exports = {
 
         const winners = allTickets.filter((t) => t.number === winNum);
         if (winners.length === 0) {
-          await addMoney(bankId, jackpot, currencyType);
-
           await deleteKey(lotteryKey);
           await deleteKey(winNumKey);
           await setKey(jackpotKey, 0);
           return message.reply(
-            `📢 Không có ai trúng số **${winNum}**. Đã hủy vé đợt cũ. Nhà cái <@${bankId}> nhận ${jackpot.toLocaleString()} ${getIcon(currencyType)}`,
+            `📢 Không có ai trúng số **${winNum}**. Đã hủy vé đợt cũ. Nhà cái nhận ${jackpot.toLocaleString()} ${getIcon(currencyType)}`,
           );
         }
 
@@ -346,9 +343,7 @@ module.exports = {
 
         for (const w of winners) {          
           await addMoney(w.userId, prizePerPerson, currencyType);
-        }       
-
-        await addMoney(bankId, tax, currencyType);
+        }
 
         const embed = new EmbedBuilder()
           .setTitle("💰 PHÁT THƯỞNG XỔ SỐ 💰")
@@ -357,7 +352,7 @@ module.exports = {
             `🔢 Số trúng: **[ ${winNum.split("").join(" | ")} ]**\n\n` +
             `👤 **Người trúng:** ${winnerMentions}\n` +
             `💵 **Tổng hũ:** ${totalWin.toLocaleString()}${getIcon(currencyType)}\n` +
-            `🧧 **Thuế (${TAX_RATE * 100}%):** Nhà cái <@${bankId}> nhận ${tax.toLocaleString()}${getIcon(currencyType)}\n` +
+            `🧧 **Thuế (${TAX_RATE * 100}%):**${tax.toLocaleString()}${getIcon(currencyType)}\n` +
             `💰 **Thực nhận:** **${prizePerPerson.toLocaleString()}**${getIcon(currencyType)} / người`,
           )
           .setFooter({ text: "Tiền thuế đã được nộp vào Ngân khố Server." });

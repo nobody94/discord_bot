@@ -5,7 +5,6 @@ const {
   GatewayIntentBits,
   InteractionType,
   Events,
-  EmbedBuilder,
 } = require("discord.js");
 const fs = require("fs");
 const path = require("path");
@@ -14,13 +13,9 @@ const { db } = require("./utils/db");
 
 const { wordleProcess } = require("./game/wordleHandler");
 const { wordchainHandler } = require("./game/wordchainHandler");
-const { chatRankHandle } = require('./game/chatRankHandle');
 const { errorIcon } = require("./utils/icon");
 
-// const Token = process.env.BOT_TOKEN;
-const Token = process.env.BOT_TEST_TOKEN;
-//node version 20.19.0
-//npm version 11.8.0
+const Token = process.env.BOT_TOKEN;
 
 const PREFIX = ".";
 const client = new Client({
